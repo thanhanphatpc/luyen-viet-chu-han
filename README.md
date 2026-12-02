@@ -19,6 +19,12 @@ Tab 1 có lưới **2663 chữ xếp theo độ thông dụng** (bảng tần su
 - bấm chữ để xem nét/luyện viết, nút **◀ Về lưới chữ** đưa về đúng ô vừa bấm;
 - nút Hiện nghĩa; nút thêm các chữ đang hiện (trang hiện tại hoặc kết quả tìm) vào danh sách từ vựng.
 
+## Dùng offline trên iPhone (PWA)
+
+- `sw.js` + `manifest.json`: trang giữ **một bản duy nhất** trong máy (bộ nhớ `lvch-current`). Mỗi lần mở có mạng, trang hỏi lại máy chủ; có bản mới thì ghi đè bản cũ, không đổi thì chỉ tốn vài byte. Mất mạng thì dùng bản đã lưu.
+- Cách cài: Safari → Chia sẻ → "Thêm vào Màn hình chính". Mỗi ngày mở app một lần khi có mạng để nhận bài mới.
+- `tools/add_lesson.py` vẫn chỉ sửa khối LESSON-DATA trong `index.html`; không cần đụng tới `sw.js`.
+
 ## Mở thẳng một từ bằng link
 
 ```
