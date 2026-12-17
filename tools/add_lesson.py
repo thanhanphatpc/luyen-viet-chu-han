@@ -112,6 +112,28 @@ def char_pinyin(c):
         return ''
 
 
+def char_pinyin_in_word(hz, py, c):
+    """Âm của chữ c trong từ hz theo đúng pinyin của bài (xử lý chữ đa âm: 囤货 túnhuò → tún, không phải dùn)."""
+    try:
+        from pypinyin import pinyin, Style
+        opts = [pinyin(ch, style=Style.TONE, heteronym=True)[0] for ch in hz]
+    except Exception:
+        return char_pinyin(c)
+    target = re.sub(r"[\s'’\-]", '', py.lower())
+
+    def walk(i, rest):
+        if i == len(opts):
+            return [] if not rest else None
+        for o in opts[i]:
+            if rest.startswith(o):
+                tail = walk(i + 1, rest[len(o):])
+                if tail is not None:
+                    return [o] + tail
+        return None
+    got = walk(0, target)
+    return got[hz.index(c)] if got else char_pinyin(c)
+
+
 README = os.path.join(ROOT, 'README.md')
 STATS_BEGIN = '<!-- WEEK-STATS:BEGIN (tự động sinh bởi tools/add_lesson.py) -->'
 STATS_END = '<!-- WEEK-STATS:END -->'
@@ -220,7 +242,7 @@ def main():
                 if c not in meta and c not in extra_meta:
                     single = w['hz'] == c
                     extra_meta[c] = {
-                        'py': w['py'] if single else char_pinyin(c),
+                        'py': w['py'] if single else char_pinyin_in_word(w['hz'], w['py'], c),
                         'rad': '', 'radName': '',
                         'vi': w['vi'] if single else f"(trong từ {w['hz']}: {w['vi']})",
                         'viSrc': 'lesson', 'en': w['en'] if single else '',
@@ -240,6 +262,11 @@ def main():
 
     for day in sorted(new_days):
         print(f"Day{day}: " + ', '.join(w['hz'] for w in new_days[day]))
+    for day in sorted(new_days):
+        chars = list(dict.fromkeys(c for w in new_days[day] for c in HAN.findall(w['hz'])))
+        out = [c for c in chars if c not in bundle_keys]
+        print(f"Kiểm tra bộ {len(bundle_keys)} chữ – Day{day}: " +
+              ('đủ, không có từ mới bổ sung' if not out else 'NGOÀI BỘ (từ mới bổ sung): ' + ', '.join(out)))
     print('Bổ sung dữ liệu nét: ' + (', '.join(added) if added else 'không cần'))
     if missing:
         print('KHÔNG tìm thấy dữ liệu nét cho: ' + ', '.join(missing))

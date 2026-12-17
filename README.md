@@ -73,6 +73,7 @@ Cập nhật khi chạy `tools/add_lesson.py ... --readme`; trên trang web bả
 ## Chữ ngoài bộ 2663 chữ HSK
 
 - Chữ trong bài học hằng ngày: `tools/add_lesson.py` tự bổ sung dữ liệu nét vào `index.html` (dùng offline được ở mọi máy).
+- Mỗi lần chạy, script in dòng `Kiểm tra bộ 2663 chữ – DayN: …` cho biết bài có chữ ngoài bộ hay không. Chữ ngoài bộ tự nối vào cuối lưới tab 1 (số 2664 trở đi), có nhãn đỏ **từ mới bổ sung**, dòng 🆕 phía trên lưới và ghi chú Day/ngày trong phần thông tin chữ.
 - Chữ anh tự nạp/gõ (Excel, dán tay, mục 1): khi có mạng, trang tự tải nét từ `cdn.jsdelivr.net/npm/hanzi-writer-data@2.0.1` và lưu vào trình duyệt (khoá `lvch_hz_cache_v1`) → lần sau dùng không cần mạng trên máy đó. Không có mạng → chip đỏ, có mạng mở lại là tự bổ sung. Chữ không có trong hanzi-writer-data thì báo "không tìm thấy".
 
 ## Từ vựng HSK 1–6 kèm câu ví dụ
